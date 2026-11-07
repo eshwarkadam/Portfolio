@@ -22,13 +22,13 @@ const STATS = [
 const tools = toolkit.flatMap((t) => t.tools).filter((t) => t.icon);
 
 const Em = ({ children }: { children: ReactNode }) => (
-  <em className="font-normal text-[#3b5bff]" style={{ fontFamily: "var(--pro-serif)" }}>{children}</em>
+  <em className="font-normal text-[#0f766e]" style={{ fontFamily: "var(--pro-serif)" }}>{children}</em>
 );
 
 function Head({ label, title, children }: { label: string; title: ReactNode; children?: ReactNode }) {
   return (
     <Reveal className="max-w-2xl">
-      <p className="text-sm font-semibold tracking-wide text-[#3b5bff] uppercase">{label}</p>
+      <p className="text-sm font-semibold tracking-wide text-[#0f766e] uppercase">{label}</p>
       <h2 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">{title}</h2>
       {children && <p className="mt-4 text-lg leading-relaxed text-[#5b6070]">{children}</p>}
     </Reveal>
@@ -47,7 +47,7 @@ export default function Home() {
           <nav className="ml-auto hidden gap-7 text-[15px] text-[#5b6070] md:flex" aria-label="Main">
             {NAV.map(([label, id]) => <a key={id} href={`#${id}`} className="transition hover:text-[#0b1020]">{label}</a>)}
           </nav>
-          <a href="/Eshwar-Kadam-Resume.pdf" target="_blank" rel="noreferrer" className="ml-auto rounded-full bg-[#0b1020] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#3b5bff] md:ml-0">
+          <a href="/Eshwar-Kadam-Resume.pdf" target="_blank" rel="noreferrer" className="ml-auto rounded-full bg-[#0b1020] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#0f766e] md:ml-0">
             Resume
           </a>
           <details className="relative md:hidden">
@@ -81,7 +81,7 @@ export default function Home() {
             </Reveal>
             <Reveal now delay={0.24}>
               <div className="mt-9 flex flex-wrap items-center gap-3">
-                <a href="#projects" className="group inline-flex items-center gap-2 rounded-full bg-[#3b5bff] px-6 py-3.5 font-medium text-white shadow-[0_10px_30px_-10px_#3b5bff] transition hover:bg-[#2c47e0]">
+                <a href="#projects" className="group inline-flex items-center gap-2 rounded-full bg-[#0f766e] px-6 py-3.5 font-medium text-white shadow-[0_10px_30px_-10px_#0f766e] transition hover:bg-[#115e59]">
                   View my work <LuArrowRight className="transition group-hover:translate-x-0.5" />
                 </a>
                 <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-3.5 font-medium transition hover:border-black/40">
@@ -90,7 +90,7 @@ export default function Home() {
               </div>
               <div className="mt-8 flex items-center gap-5 text-[#5b6070]">
                 <a href={me.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="text-xl transition hover:text-[#0b1020]"><SiGithub /></a>
-                <a href={me.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="text-xl transition hover:text-[#0a66c2]"><FaLinkedin /></a>
+                <a href={me.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="text-xl transition hover:text-[#0b1020]"><FaLinkedin /></a>
                 <a href={`mailto:${me.email}`} aria-label="Email" className="text-xl transition hover:text-[#0b1020]"><LuMail /></a>
                 <span className="h-5 w-px bg-black/15" />
                 <span className="flex items-center gap-1.5 text-sm"><LuMapPin /> {me.location}</span>
@@ -101,7 +101,7 @@ export default function Home() {
           {/* frameless cut-out rising out of an accent disc */}
           <Reveal now delay={0.2} className="relative mx-auto w-full max-w-[420px]">
             <div className="relative aspect-[4/4.4]">
-              <div className="absolute inset-x-0 bottom-0 aspect-square rounded-full bg-[radial-gradient(circle_at_30%_25%,#8fa6ff,#3b5bff_55%,#1e2fa8)]" />
+              <div className="absolute inset-x-0 bottom-0 aspect-square rounded-full bg-[radial-gradient(circle_at_30%_25%,#5eead4,#0f766e_55%,#134e4a)]" />
               <div className="absolute inset-x-0 bottom-0 top-0 overflow-hidden rounded-b-full">
                 <Image src="/portrait-cutout.webp" alt="Eshwar Kadam" width={800} height={772} priority className="absolute bottom-0 left-1/2 w-[96%] -translate-x-1/2" />
               </div>
@@ -151,8 +151,8 @@ export default function Home() {
           <div className="mt-14 grid gap-5 sm:grid-cols-2">
             {services.map((s, i) => (
               <Reveal key={s.title} delay={(i % 2) * 0.08}>
-                <article className="group h-full rounded-3xl border border-black/[0.07] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(59,91,255,0.45)] md:p-8">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#eef1ff] text-2xl text-[#3b5bff] transition group-hover:bg-[#3b5bff] group-hover:text-white">
+                <article className="group h-full rounded-3xl border border-black/[0.07] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_rgba(15,118,110,0.45)] md:p-8">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#e6f4f1] text-2xl text-[#0f766e] transition group-hover:bg-[#0f766e] group-hover:text-white">
                     <s.icon />
                   </span>
                   <h3 className="mt-6 text-xl font-semibold">{s.title}</h3>
@@ -178,16 +178,16 @@ export default function Home() {
               <ol className="relative space-y-10 border-l-2 border-black/[0.08] pl-8">
                 {jobs.map((j, i) => (
                   <li key={j.role} className="relative">
-                    <span className={`absolute top-1.5 -left-[41px] h-4 w-4 rounded-full border-4 border-white ${j.current ? "bg-[#3b5bff] ring-4 ring-[#3b5bff]/20" : "bg-[#b9bccb]"}`} />
+                    <span className={`absolute top-1.5 -left-[41px] h-4 w-4 rounded-full border-4 border-white ${j.current ? "bg-[#0f766e] ring-4 ring-[#0f766e]/20" : "bg-[#b9bccb]"}`} />
                     <Reveal delay={i * 0.08}>
-                      <p className="text-sm font-medium text-[#3b5bff]">{j.when.replace(" - ", " to ")}</p>
+                      <p className="text-sm font-medium text-[#0f766e]">{j.when.replace(" - ", " to ")}</p>
                       <h3 className="mt-1 text-2xl font-semibold">{j.role}</h3>
                       <p className="mt-1 text-[#5b6070]">{j.where.replace(" · ", ", ")}</p>
                       {j.current && (
                         <ul className="mt-5 space-y-3">
                           {highlights.map((h) => (
                             <li key={h.title} className="flex gap-3 leading-relaxed text-[#3d4252]">
-                              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3b5bff]" />
+                              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0f766e]" />
                               <span><strong className="font-semibold text-[#0b1020]">{h.title}.</strong> {h.text}</span>
                             </li>
                           ))}
@@ -231,7 +231,7 @@ export default function Home() {
                     <pre className="mt-6 overflow-x-auto font-mono text-[13px] leading-relaxed text-[#c9d4ff]">{p.code.join("\n")}</pre>
                   </div>
                   <div className="flex flex-col p-7 md:p-10">
-                    <p className="text-sm font-medium text-[#3b5bff]">{p.kind}</p>
+                    <p className="text-sm font-medium text-[#0f766e]">{p.kind}</p>
                     <h3 className="mt-2 text-3xl font-semibold tracking-tight">{p.title}</h3>
                     <p className="mt-4 leading-relaxed text-[#5b6070]">{p.desc}</p>
                     <ul className="mt-6 flex flex-wrap gap-2">
@@ -258,7 +258,7 @@ export default function Home() {
                 <Reveal key={t.title} delay={(i % 3) * 0.06}>
                   <div className="h-full rounded-3xl border border-black/[0.07] bg-[#fafaf7] p-6">
                     <div className="flex items-center gap-3">
-                      <t.icon className="text-xl text-[#3b5bff]" />
+                      <t.icon className="text-xl text-[#0f766e]" />
                       <h3 className="text-lg font-semibold">{t.title}</h3>
                     </div>
                     <p className="mt-2 text-sm text-[#5b6070]">{t.note}</p>
@@ -280,11 +280,11 @@ export default function Home() {
         <section id="contact" className="scroll-mt-20 px-3 py-24 md:px-5 md:py-32">
           <Reveal className="mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-[#0b1020] text-white">
             <div className="relative grid gap-12 p-7 md:grid-cols-2 md:p-14">
-              <div aria-hidden className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full bg-[#3b5bff]/40 blur-[120px]" />
+              <div aria-hidden className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full bg-[#0f766e]/40 blur-[120px]" />
               <div className="relative">
-                <p className="text-sm font-semibold tracking-wide text-[#8fa6ff] uppercase">Contact</p>
+                <p className="text-sm font-semibold tracking-wide text-[#5eead4] uppercase">Contact</p>
                 <h2 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">
-                  Let&apos;s build something <em className="font-normal text-[#8fa6ff]" style={{ fontFamily: "var(--pro-serif)" }}>great</em> together.
+                  Let&apos;s build something <em className="font-normal text-[#5eead4]" style={{ fontFamily: "var(--pro-serif)" }}>great</em> together.
                 </h2>
                 <p className="mt-5 max-w-md text-lg leading-relaxed text-white/70">
                   Hiring for a role or planning a product? Send a message and I&apos;ll reply within 1 to 2 days.
@@ -301,7 +301,7 @@ export default function Home() {
                     return (
                       <li key={String(label)}>
                         <a href={String(href)} {...(external ? { target: "_blank", rel: "noreferrer" } : {})} className="group inline-flex items-center gap-3 text-white/85 transition hover:text-white">
-                          <span className="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition group-hover:bg-[#3b5bff]"><Icon /></span>
+                          <span className="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition group-hover:bg-[#0f766e]"><Icon /></span>
                           {String(label)}
                         </a>
                       </li>
@@ -310,7 +310,7 @@ export default function Home() {
                 </ul>
               </div>
               {/* ContactForm reads its accent from these theme variables */}
-              <div className="relative" style={{ "--color-sun": "#8fa6ff", "--color-ink-deep": "#0b1020" } as CSSProperties}>
+              <div className="relative" style={{ "--color-sun": "#5eead4", "--color-ink-deep": "#0b1020" } as CSSProperties}>
                 <ContactForm email={me.email} />
               </div>
             </div>
