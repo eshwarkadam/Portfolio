@@ -84,8 +84,8 @@ export default function Home() {
                 <a href="#projects" className="group inline-flex items-center gap-2 rounded-full bg-[#0f766e] px-6 py-3.5 font-medium text-white shadow-[0_10px_30px_-10px_#0f766e] transition hover:bg-[#115e59]">
                   View my work <LuArrowRight className="transition group-hover:translate-x-0.5" />
                 </a>
-                <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-3.5 font-medium transition hover:border-black/40">
-                  Get in touch
+                <a href="/Eshwar-Kadam-Resume.pdf" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-3.5 font-medium transition hover:border-black/40">
+                  View resume <LuArrowUpRight />
                 </a>
               </div>
               <div className="mt-8 flex items-center gap-5 text-[#5b6070]">
@@ -145,7 +145,7 @@ export default function Home() {
 
         {/* about / services */}
         <section id="about" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24 md:py-32">
-          <Head label="What I do" title={<>End to end, from <Em>idea</Em> to <Em>production</Em></>}>
+          <Head label="01 · What I do" title={<>End to end, from <Em>idea</Em> to <Em>production</Em></>}>
             One engineer across the stack: the app people use, the API behind it, the cloud it runs on, and the AI that makes it smarter.
           </Head>
           <div className="mt-14 grid gap-5 sm:grid-cols-2">
@@ -170,7 +170,7 @@ export default function Home() {
         <section id="experience" className="scroll-mt-20 bg-white py-24 md:py-32">
           <div className="mx-auto grid max-w-6xl gap-14 px-5 md:grid-cols-[0.8fr_1.2fr]">
             <div className="md:sticky md:top-28 md:self-start">
-              <Head label="Experience" title={<>Where I&apos;ve <Em>worked</Em></>}>
+              <Head label="02 · Experience" title={<>Where I&apos;ve <Em>worked</Em></>}>
                 Shipping production software for real users, from internship to full-time engineer.
               </Head>
             </div>
@@ -216,8 +216,8 @@ export default function Home() {
 
         {/* projects */}
         <section id="projects" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24 md:py-32">
-          <Head label="Projects" title={<>Selected <Em>work</Em></>}>
-            Open-source projects you can read, run and fork on GitHub.
+          <Head label="03 · Projects" title={<>Selected <Em>work</Em></>}>
+            Open-source projects you can read, run and fork. Each one notes the problem and the trade-offs I chose.
           </Head>
           <div className="mt-14 space-y-8">
             {projects.map((p, i) => (
@@ -228,12 +228,22 @@ export default function Home() {
                       <span className="h-3 w-3 rounded-full bg-[#ff5f57]" /><span className="h-3 w-3 rounded-full bg-[#febc2e]" /><span className="h-3 w-3 rounded-full bg-[#28c840]" />
                       <span className="ml-3 font-mono text-xs text-white/50">{p.file}</span>
                     </div>
-                    <pre className="mt-6 overflow-x-auto font-mono text-[13px] leading-relaxed text-[#c9d4ff]">{p.code.join("\n")}</pre>
+                    <pre className="mt-6 overflow-x-auto font-mono text-[13px] leading-relaxed text-[#b7f0e4]">{p.code.join("\n")}</pre>
                   </div>
                   <div className="flex flex-col p-7 md:p-10">
                     <p className="text-sm font-medium text-[#0f766e]">{p.kind}</p>
                     <h3 className="mt-2 text-3xl font-semibold tracking-tight">{p.title}</h3>
-                    <p className="mt-4 leading-relaxed text-[#5b6070]">{p.desc}</p>
+                    <p className="mt-5 text-xs font-semibold tracking-wide text-[#5b6070] uppercase">The problem</p>
+                    <p className="mt-1.5 leading-relaxed text-[#3d4252]">{p.problem}</p>
+                    <p className="mt-5 text-xs font-semibold tracking-wide text-[#5b6070] uppercase">Key decisions</p>
+                    <ul className="mt-2 space-y-2">
+                      {p.decisions.map((d) => (
+                        <li key={d} className="flex gap-2.5 text-[15px] leading-relaxed text-[#3d4252]">
+                          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0f766e]" />
+                          {d}
+                        </li>
+                      ))}
+                    </ul>
                     <ul className="mt-6 flex flex-wrap gap-2">
                       {p.tags.map((t) => <li key={t} className="rounded-full border border-black/10 px-3 py-1 text-sm text-[#3d4252]">{t}</li>)}
                     </ul>
@@ -250,7 +260,7 @@ export default function Home() {
         {/* skills */}
         <section id="skills" className="scroll-mt-20 bg-white py-24 md:py-32">
           <div className="mx-auto max-w-6xl px-5">
-            <Head label="Skills" title={<>My <Em>toolkit</Em></>}>
+            <Head label="04 · Skills" title={<>My <Em>toolkit</Em></>}>
               The languages, frameworks and platforms I use every day.
             </Head>
             <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -282,7 +292,7 @@ export default function Home() {
             <div className="relative grid gap-12 p-7 md:grid-cols-2 md:p-14">
               <div aria-hidden className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full bg-[#0f766e]/40 blur-[120px]" />
               <div className="relative">
-                <p className="text-sm font-semibold tracking-wide text-[#5eead4] uppercase">Contact</p>
+                <p className="text-sm font-semibold tracking-wide text-[#5eead4] uppercase">05 · Contact</p>
                 <h2 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">
                   Let&apos;s build something <em className="font-normal text-[#5eead4]" style={{ fontFamily: "var(--pro-serif)" }}>great</em> together.
                 </h2>

@@ -81,6 +81,12 @@ export const projects = [
   {
     kind: "AI Backend · Kotlin",
     title: "Kotlin AI Router",
+    problem: "App code that calls one LLM vendor directly breaks when that vendor is down, slow or too expensive for the job.",
+    decisions: [
+      "Configure by job, not vendor: each purpose has its own token budget and ordered failover chain.",
+      "Retry sits below failover: a 429 or 5xx is retried with backoff and jitter before moving on; a 400 is never retried.",
+      "Every response reports provider, model, tokens and estimated cost, so spend is visible per call.",
+    ],
     desc: "Ktor service that puts one interface in front of several LLM vendors (Gemini, Claude). Each purpose gets its own model and failover chain, with retries on transient errors and per-call token and cost telemetry.",
     tags: ["Kotlin", "Ktor", "Coroutines", "Gemini API", "Claude API", "Docker"],
     icons: [SiKotlin, SiKtor, SiGooglegemini, SiDocker],
@@ -92,6 +98,12 @@ export const projects = [
   {
     kind: "RAG · Python",
     title: "RAG Starter",
+    problem: "Answers from your own documents are useless if nobody can check where they came from.",
+    decisions: [
+      "Chunks break at paragraph or sentence boundaries and overlap by 200 characters, so answers that straddle a break stay findable.",
+      "The model is told to refuse: if the sources lack the answer, the API says grounded: false instead of guessing.",
+      "No vector database on purpose: an exhaustive SQLite cosine scan behind a VectorStore interface, swappable for pgvector later.",
+    ],
     desc: "Ask questions about your own PDFs and get answers with citations to the document and page. Boundary-aware chunking with overlap, Gemini embeddings, SQLite vector search and grounded answers served by FastAPI.",
     tags: ["Python", "FastAPI", "Gemini Embeddings", "SQLite", "RAG", "Docker"],
     icons: [SiPython, SiFastapi, SiSqlite, SiGooglegemini],
@@ -103,6 +115,12 @@ export const projects = [
   {
     kind: "Web · Frontend",
     title: "Portfolio Website",
+    problem: "A portfolio has seconds to show who I am, what I build and how to reach me, on any device.",
+    decisions: [
+      "Fully static export served from Cloudflare's edge: no server to run, fast everywhere.",
+      "All content lives in one typed data file, so every page and design version stays in sync.",
+      "Every push to GitHub deploys automatically, so updates ship in minutes.",
+    ],
     desc: "This site: a Next.js and Tailwind CSS portfolio with scroll and mouse-driven animations, statically exported and deployed on Cloudflare with automatic deploys from GitHub.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion", "Cloudflare"],
     icons: [SiNextdotjs, SiReact, SiTailwindcss, SiCloudflare],
