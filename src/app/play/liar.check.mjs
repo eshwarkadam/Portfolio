@@ -15,7 +15,11 @@ for (let level = 0; level < LEVELS; level++) {
       for (let k = 0; k <= round.lies + 1; k++) {
         for (const lies of sets(round.questions.length, k)) {
           const verdict = judge(round, round.questions.map((q, i) => q[card] !== lies.includes(i)));
-          assert.deepEqual(verdict, k > round.lies ? { cheated: true } : { card, lies });
+          if (k > round.lies) assert.deepEqual(verdict, { cheated: true });
+          else {
+            assert.deepEqual([verdict.card, verdict.lies], [card, lies]);
+            assert.equal(verdict.order.at(-1), card, "the true card is the last one standing");
+          }
           games++;
         }
       }

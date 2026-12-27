@@ -18,11 +18,11 @@ export const metadata: Metadata = {
 
 export default function PlayPage() {
   return (
-    <div className={`${sans.variable} min-h-screen bg-[#fafaf7] text-[#0b1020]`} style={{ fontFamily: "var(--pro-sans)" }}>
+    <div className={`${sans.variable} min-h-screen overflow-x-clip bg-[#0b1020] text-white`} style={{ fontFamily: "var(--pro-sans)" }}>
       <header className="mx-auto max-w-6xl px-5 py-4">
-        <Link href="/" className="inline-flex items-center gap-2 py-2 font-medium text-[#4a4f5e] transition hover:text-[#0b1020]"><LuArrowLeft /> Eshwar Kadam</Link>
+        <Link href="/" className="inline-flex items-center gap-2 py-2 font-medium text-white/75 transition hover:text-white"><LuArrowLeft /> Eshwar Kadam</Link>
       </header>
-      <main className="px-5 pt-6 pb-20 md:pt-12"><Game /></main>
+      <main className="px-5 pt-2 pb-16 md:pt-6"><Game /></main>
     </div>
   );
 }
