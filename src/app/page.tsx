@@ -267,10 +267,10 @@ export default function Home() {
           <div className="mt-6 rounded-xl bg-[#0b1020] p-6 text-white md:p-8">
             <h3 className="text-2xl font-semibold tracking-tight">Can you lie to this website?</h3>
             <p className="mt-3 max-w-xl leading-relaxed text-white/75">
-              Think of a card and deny it. My lie detector tries to find it from how long you take to say no. No camera, no microphone.
+              Think of a card and answer 8 questions. You may lie once. It will still find your card, and tell you exactly when you lied.
             </p>
             <Link href="/play" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#5eead4] px-5 py-3 font-medium text-[#0b1020] transition hover:bg-[#99f6e4]">
-              Hide a card from me <LuArrowRight />
+              Try to fool it <LuArrowRight />
             </Link>
           </div>
         </Section>

@@ -7,7 +7,7 @@ import { Game } from "./game";
 const sans = Geist({ variable: "--pro-sans", subsets: ["latin"] });
 
 const title = "Lie to me | Eshwar Kadam";
-const description = "Think of a card and deny it. This page tries to find it from how long you take to say no.";
+const description = "Think of a card and answer 8 questions. You may lie once. This page still finds your card, and your lie.";
 
 export const metadata: Metadata = {
   title,
