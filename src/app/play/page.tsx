@@ -6,8 +6,8 @@ import { Game } from "./game";
 
 const sans = Geist({ variable: "--pro-sans", subsets: ["latin"] });
 
-const title = "Which one is you? | Eshwar Kadam";
-const description = "Play for one minute. A neural network learns how you move, right in your browser, then plays as you. Can you pick yourself out?";
+const title = "Fool the AI | Eshwar Kadam";
+const description = "A puzzle game against a real neural network. Change up to three squares and make it see the wrong digit. Most puzzles have only one or two solutions.";
 
 export const metadata: Metadata = {
   title,

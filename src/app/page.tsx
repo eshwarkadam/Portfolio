@@ -265,12 +265,12 @@ export default function Home() {
             ))}
           </div>
           <div className="mt-6 rounded-xl bg-[#0b1020] p-6 text-white md:p-8">
-            <h3 className="text-2xl font-semibold tracking-tight">Can you tell yourself from an AI?</h3>
+            <h3 className="text-2xl font-semibold tracking-tight">Can you fool an AI?</h3>
             <p className="mt-3 max-w-xl leading-relaxed text-white/75">
-              Play a one-minute game. A neural network learns how you move, in your browser, then plays as you. Your job is to spot the real you.
+              A puzzle game against a real neural network. It reads digits well, but change the right square and it sees a 9 where you see a 5. Finding that square is the hard part.
             </p>
             <Link href="/play" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#5eead4] px-5 py-3 font-medium text-[#0b1020] transition hover:bg-[#99f6e4]">
-              Play the game <LuArrowRight />
+              Play the puzzle <LuArrowRight />
             </Link>
           </div>
         </Section>
