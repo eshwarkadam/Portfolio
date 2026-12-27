@@ -265,12 +265,12 @@ export default function Home() {
             ))}
           </div>
           <div className="mt-6 rounded-xl bg-[#0b1020] p-6 text-white md:p-8">
-            <h3 className="text-2xl font-semibold tracking-tight">Can you fool an AI?</h3>
+            <h3 className="text-2xl font-semibold tracking-tight">Can you lie to this website?</h3>
             <p className="mt-3 max-w-xl leading-relaxed text-white/75">
-              A puzzle game against a real neural network. It reads digits well, but change the right square and it sees a 9 where you see a 5. Finding that square is the hard part.
+              Think of a card and deny it. My lie detector tries to find it from how long you take to say no. No camera, no microphone.
             </p>
             <Link href="/play" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#5eead4] px-5 py-3 font-medium text-[#0b1020] transition hover:bg-[#99f6e4]">
-              Play the puzzle <LuArrowRight />
+              Hide a card from me <LuArrowRight />
             </Link>
           </div>
         </Section>

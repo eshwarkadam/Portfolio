@@ -39,6 +39,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# puzzle generator: prints the solutions, and this repo is public
-/src/app/play/train.py

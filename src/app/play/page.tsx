@@ -6,8 +6,8 @@ import { Game } from "./game";
 
 const sans = Geist({ variable: "--pro-sans", subsets: ["latin"] });
 
-const title = "Fool the AI | Eshwar Kadam";
-const description = "A puzzle game against a real neural network. Change up to three squares and make it see the wrong digit. Most puzzles have only one or two solutions.";
+const title = "Lie to me | Eshwar Kadam";
+const description = "Think of a card and deny it. This page tries to find it from how long you take to say no.";
 
 export const metadata: Metadata = {
   title,
