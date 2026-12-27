@@ -2,7 +2,7 @@ import { Geist } from "next/font/google";
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { FaLinkedin } from "react-icons/fa";
-import { LuArrowRight, LuArrowUpRight, LuMail, LuMenu, LuPhone } from "react-icons/lu";
+import { LuArrowDown, LuArrowRight, LuArrowUpRight, LuMail, LuMenu, LuPhone } from "react-icons/lu";
 import { SiGithub } from "react-icons/si";
 import { education, highlights, jobs, me, projects, services, toolkit } from "@/content";
 import { ContactForm, Reveal } from "@/fx";
@@ -34,6 +34,38 @@ function Section({ id, n, label, title, children, tint }: { id: string; n: strin
         </div>
       </div>
     </section>
+  );
+}
+
+function Node({ title, text }: { title: string; text: string }) {
+  return (
+    <div className="rounded-lg border border-black/15 bg-white px-4 py-3">
+      <p className="font-semibold">{title}</p>
+      <p className="mt-0.5 text-sm text-[#4a4f5e]">{text}</p>
+    </div>
+  );
+}
+
+/** Request flow of kotlin-ai-router: stacked on small screens, left to right on large ones. */
+function RouterDiagram() {
+  const arrow = <LuArrowDown aria-hidden className="mx-auto my-2 shrink-0 text-lg text-[#0f766e] lg:mx-2 lg:my-0 lg:-rotate-90" />;
+  return (
+    <figure className="mt-7">
+      <figcaption className="text-sm font-semibold">How a request flows</figcaption>
+      <ol className="mt-3 flex flex-col lg:flex-row lg:items-center">
+        <li className="lg:flex-1"><Node title="Request" text="Purpose and prompt" /></li>
+        <li className="lg:flex lg:flex-1 lg:items-center">{arrow}<div className="lg:flex-1"><Node title="Router" text="Picks the chain" /></div></li>
+        <li className="lg:flex lg:flex-[1.4] lg:items-center">
+          {arrow}
+          <div className="lg:flex-1">
+            <Node title="1. Gemini" text="Up to 3 attempts" />
+            <p className="flex items-center justify-center gap-1.5 py-2 text-sm text-[#4a4f5e]"><LuArrowDown aria-hidden className="text-[#0f766e]" /> If it still fails</p>
+            <Node title="2. Claude" text="Fallback" />
+          </div>
+        </li>
+        <li className="lg:flex lg:flex-[1.2] lg:items-center">{arrow}<div className="lg:flex-1"><Node title="Response" text="Text, model, tokens, cost" /></div></li>
+      </ol>
+    </figure>
   );
 }
 
@@ -187,6 +219,7 @@ export default function Home() {
                     <ul className="mt-2 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-[#3d4252] marker:text-[#0f766e]">
                       {p.decisions.map((d) => <li key={d}>{d}</li>)}
                     </ul>
+                    {p.title === "Kotlin AI Router" && <RouterDiagram />}
                     <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
                       <p className="text-sm text-[#5b6070]">{p.tags.join(" · ")}</p>
                       <a href={p.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-black/15 bg-white px-4 py-2 text-sm font-medium transition hover:border-black/40">

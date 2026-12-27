@@ -1,7 +1,7 @@
 import type { IconType } from "react-icons";
 import {
   SiAndroid, SiAndroidstudio, SiCloudflare, SiFastapi, SiNextdotjs, SiPython, SiSqlite, SiTailwindcss, SiGooglecloud, SiGooglecloudstorage, SiGooglepubsub, SiClaude, SiAxios, SiDocker, SiFigma, SiFirebase, SiGit, SiGithub, SiGooglegemini, SiJavascript, SiIntellijidea, SiNodedotjs, SiOpenjdk,
-  SiJetpackcompose, SiKotlin, SiKtor, SiMui, SiPostgresql, SiPostman, SiReact, SiVite,
+  SiJetpackcompose, SiKotlin, SiKtor, SiMui, SiPostgresql, SiPostman, SiReact, SiTypescript, SiVite,
 } from "react-icons/si";
 
 export const me = {
@@ -45,11 +45,11 @@ export const toolkit: { title: string; note: string; bg: string; icon: IconType;
   },
   {
     title: "Backend", note: "Fast, secure REST APIs and data layers.", bg: "bg-butter", icon: SiKtor,
-    tools: [{ name: "Ktor", icon: SiKtor }, { name: "Coroutines" }, { name: "Node.js", icon: SiNodedotjs }, { name: "REST APIs" }, { name: "PostgreSQL", icon: SiPostgresql }, { name: "SQL" }],
+    tools: [{ name: "Ktor", icon: SiKtor }, { name: "Coroutines" }, { name: "Node.js", icon: SiNodedotjs }, { name: "REST APIs" }, { name: "PostgreSQL", icon: SiPostgresql }, { name: "SQL" }, { name: "Python", icon: SiPython }, { name: "FastAPI", icon: SiFastapi }],
   },
   {
     title: "Web", note: "Responsive dashboards and admin panels.", bg: "bg-sage", icon: SiReact,
-    tools: [{ name: "React", icon: SiReact }, { name: "JavaScript", icon: SiJavascript }, { name: "Material-UI", icon: SiMui }, { name: "Vite", icon: SiVite }, { name: "Axios", icon: SiAxios }, { name: "Recharts" }],
+    tools: [{ name: "React", icon: SiReact }, { name: "JavaScript", icon: SiJavascript }, { name: "Material-UI", icon: SiMui }, { name: "Vite", icon: SiVite }, { name: "Axios", icon: SiAxios }, { name: "Recharts" }, { name: "TypeScript", icon: SiTypescript }, { name: "Next.js", icon: SiNextdotjs }, { name: "Tailwind CSS", icon: SiTailwindcss }],
   },
   {
     title: "Cloud & DevOps", note: "Deploy, scale and monitor in production.", bg: "bg-peach", icon: SiGooglecloud,
