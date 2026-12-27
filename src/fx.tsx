@@ -1,5 +1,6 @@
 "use client";
 
+import { sendMail } from "@/mail";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -162,22 +163,17 @@ export function Wave({ text }: { text: string }) {
   );
 }
 
-/** Contact form posting to FormSubmit (no backend). First submission triggers a one-time activation email. */
+/** Contact form (no backend); see mail.ts. */
 export function ContactForm({ email }: { email: string }) {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form));
-    if (data._honey) return; // bot filled the hidden field
+    const { _honey, ...data } = Object.fromEntries(new FormData(form));
+    if (_honey) return; // bot filled the hidden field
     setState("sending");
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${email}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...data, _subject: `Portfolio message from ${data.name}`, _template: "table" }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
+      await sendMail(`Portfolio message from ${data.name}`, data);
       form.reset();
       setState("sent");
     } catch {
