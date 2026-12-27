@@ -1,15 +1,16 @@
 import { Geist } from "next/font/google";
 import Image from "next/image";
+import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { FaLinkedin } from "react-icons/fa";
 import { LuArrowDown, LuArrowRight, LuArrowUpRight, LuMail, LuMenu, LuPhone } from "react-icons/lu";
 import { SiGithub } from "react-icons/si";
-import { education, highlights, jobs, me, projects, services, toolkit } from "@/content";
+import { education, featured, highlights, hiringFaq, jobs, me, projects, services, toolkit } from "@/content";
 import { ContactForm, Reveal } from "@/fx";
 
 const sans = Geist({ variable: "--pro-sans", subsets: ["latin"] });
 
-const NAV = [["About", "about"], ["Experience", "experience"], ["Projects", "projects"], ["Skills", "skills"], ["Contact", "contact"]] as const;
+const NAV = [["About", "about"], ["Experience", "experience"], ["Featured", "work"], ["Projects", "projects"], ["Skills", "skills"], ["Contact", "contact"]] as const;
 
 const FACTS = [
   ["Experience", "2+ years, software engineer"],
@@ -74,11 +75,11 @@ export default function Home() {
     <div className={`${sans.variable} min-h-screen bg-[#fafaf7] text-[#0b1020]`} style={{ fontFamily: "var(--pro-sans)" }}>
       <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-[#fafaf7]/85 backdrop-blur-lg">
         <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3.5">
-          <a href="#top" className="flex items-center gap-2.5 font-semibold">
+          <a href="#top" className="flex items-center gap-2.5 font-semibold md:whitespace-nowrap">
             <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#0b1020] text-sm text-white">EK</span>
             Eshwar Kadam
           </a>
-          <nav className="ml-auto hidden gap-7 text-[15px] text-[#5b6070] md:flex" aria-label="Main">
+          <nav className="ml-auto hidden gap-4 text-[15px] text-[#5b6070] md:flex lg:gap-7" aria-label="Main">
             {NAV.map(([label, id]) => <a key={id} href={`#${id}`} className="transition hover:text-[#0b1020]">{label}</a>)}
           </nav>
           <a href="/Eshwar-Kadam-Resume.pdf" target="_blank" rel="noreferrer" className="ml-auto rounded-lg bg-[#0b1020] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#0f766e] md:ml-0">
@@ -107,7 +108,7 @@ export default function Home() {
               I&apos;m Eshwar. I build Android apps, REST APIs and cloud backends end to end, from the first commit to production, and add AI where it helps.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a href="#projects" className="inline-flex items-center gap-2 rounded-lg bg-[#0f766e] px-5 py-3 font-medium text-white transition hover:bg-[#115e59]">
+              <a href="#work" className="inline-flex items-center gap-2 rounded-lg bg-[#0f766e] px-5 py-3 font-medium text-white transition hover:bg-[#115e59]">
                 View my work <LuArrowRight />
               </a>
               <a href="/Eshwar-Kadam-Resume.pdf" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-black/15 bg-white px-5 py-3 font-medium transition hover:border-black/40">
@@ -197,16 +198,44 @@ export default function Home() {
           </ul>
         </Section>
 
-        <Section id="projects" n="03" label="Projects" title="Selected work." tint>
+        <Section id="work" n="03" label="Featured work" title={featured.title} tint>
+          <Reveal>
+            <p className="mt-2 text-[#5b6070]">{featured.kind}</p>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#3d4252]">{featured.problem}</p>
+            <p className="mt-4 max-w-2xl leading-relaxed text-[#3d4252]">
+              <span className="font-medium text-[#0b1020]">My role: </span>{featured.role}
+            </p>
+          </Reveal>
+          <h3 className="mt-10 text-lg font-semibold">What I worked on</h3>
+          <dl className="mt-5 grid gap-x-12 gap-y-7 sm:grid-cols-2">
+            {featured.built.map((b) => (
+              <div key={b.title}>
+                <dt className="font-semibold">{b.title}</dt>
+                <dd className="mt-1.5 leading-relaxed text-[#4a4f5e]">{b.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <h3 className="mt-10 text-lg font-semibold">A key decision</h3>
+          <p className="mt-2 max-w-2xl leading-relaxed text-[#3d4252]">{featured.decision}</p>
+          <p className="mt-8 text-sm text-[#5b6070]">{featured.tags.join(" · ")}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <a href={featured.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-black/15 bg-white px-4 py-2 text-sm font-medium transition hover:border-black/40">
+              View on Google Play <LuArrowUpRight />
+            </a>
+            <p className="text-sm text-[#4a4f5e]">{featured.proof}</p>
+          </div>
+        </Section>
+
+        <Section id="projects" n="04" label="Projects" title="Open-source projects.">
           <Reveal>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#4a4f5e]">
-              Open-source projects you can read, run and fork. Each one notes the problem and the trade-offs I chose.
+              Code you can read, run and fork. Each one notes the problem and the trade-offs I chose.
             </p>
           </Reveal>
           <div className="mt-12 space-y-6">
             {projects.map((p) => (
               <Reveal key={p.title}>
-                <article className="overflow-hidden rounded-xl border border-black/[0.1] bg-[#fafaf7]">
+                <article className="overflow-hidden rounded-xl border border-black/[0.1] bg-white">
                   <div className="p-6 md:p-8">
                     <div className="flex flex-wrap items-baseline justify-between gap-3">
                       <h3 className="text-2xl font-semibold tracking-tight">{p.title}</h3>
@@ -235,9 +264,18 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
+          <div className="mt-6 rounded-xl bg-[#0b1020] p-6 text-white md:p-8">
+            <h3 className="text-2xl font-semibold tracking-tight">Can you tell yourself from an AI?</h3>
+            <p className="mt-3 max-w-xl leading-relaxed text-white/75">
+              Play a one-minute game. A neural network learns how you move, in your browser, then plays as you. Your job is to spot the real you.
+            </p>
+            <Link href="/play" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#5eead4] px-5 py-3 font-medium text-[#0b1020] transition hover:bg-[#99f6e4]">
+              Play the game <LuArrowRight />
+            </Link>
+          </div>
         </Section>
 
-        <Section id="skills" n="04" label="Skills" title="Tools I use every day.">
+        <Section id="skills" n="05" label="Skills" title="Tools I use every day." tint>
           <dl className="mt-10 divide-y divide-black/[0.08]">
             {toolkit.map((t) => (
               <div key={t.title} className="grid gap-2 py-5 sm:grid-cols-[180px_1fr] sm:gap-8">
@@ -248,11 +286,22 @@ export default function Home() {
           </dl>
         </Section>
 
+        <Section id="faq" n="06" label="Hiring FAQ" title="Quick answers for recruiters.">
+          <dl className="mt-10 divide-y divide-black/[0.08]">
+            {hiringFaq.map((f) => (
+              <div key={f.q} className="grid gap-2 py-5 sm:grid-cols-[260px_1fr] sm:gap-8">
+                <dt className="font-semibold">{f.q}</dt>
+                <dd className="leading-relaxed text-[#3d4252]">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
         <section id="contact" className="scroll-mt-16 px-3 pb-20 md:px-5 md:pb-28">
           <div className="mx-auto max-w-6xl rounded-2xl bg-[#0b1020] text-white">
             <div className="grid gap-12 p-7 md:grid-cols-2 md:p-14">
               <div>
-                <p className="text-sm text-white/60"><span className="font-semibold text-[#5eead4]">05</span> Contact</p>
+                <p className="text-sm text-white/60"><span className="font-semibold text-[#5eead4]">07</span> Contact</p>
                 <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">Let&apos;s work together.</h2>
                 <p className="mt-5 max-w-md text-lg leading-relaxed text-white/75">
                   Hiring for a role or planning a product? Send a message and I&apos;ll reply within 1 to 2 days.

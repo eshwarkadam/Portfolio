@@ -77,6 +77,29 @@ export const highlights = [
   { title: "Cloud-ready delivery", text: "Deploy and run services on Google Cloud and Firebase, with CI/CD that ships on every push." },
 ];
 
+export const featured = {
+  title: "Anirey Academy",
+  kind: "Ed-tech platform, team product at Anireysoft",
+  problem: "Schools juggle separate tools for exams, fees, staff and learning, and teachers lose hours to marking papers by hand.",
+  role: "Software engineer on a team, working across the Kotlin backend, the React portal and the Android app.",
+  built: [
+    { title: "AI grading", text: "Marks scanned handwritten answer sheets, with results the teacher can review and edit." },
+    { title: "School operations", text: "Backend and web screens for fees, payroll, staff attendance and exam results." },
+    { title: "Web portal", text: "React pages for schools, teachers and parents, from exam setup to report PDFs." },
+    { title: "Maths practice on Android", text: "Interactive practice questions in Kotlin, in English and Marathi." },
+  ],
+  decision: "An AI marker should not guess quietly. Unclear or missing work is flagged for the teacher, and sheets interrupted by a server restart are picked up and graded again.",
+  tags: ["Kotlin", "Ktor", "PostgreSQL", "React", "Android", "Firebase", "Cloud Run", "Gemini API", "Claude API"],
+  link: "https://play.google.com/store/apps/details?id=com.anireysoft.anireyacademy",
+  proof: "1K+ downloads on Google Play",
+};
+
+export const hiringFaq = [
+  { q: "What roles are you looking for?", a: "Software engineer roles in Android, backend, full-stack or AI application development." },
+  { q: "Are you open to relocation?", a: "Yes, anywhere in India. I'm based in Pune now." },
+  { q: "Do you work remotely?", a: "Yes. Remote, hybrid and on-site all work for me." },
+];
+
 export const projects = [
   {
     kind: "AI Backend · Kotlin",
